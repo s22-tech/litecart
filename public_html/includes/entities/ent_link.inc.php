@@ -19,6 +19,10 @@
 
       $components = is_array($link) ? $link : parse_url($link);
 
+      if ($components === false) {
+	      throw new InvalidArgumentException("Malformed URL: $link");
+      }
+
       foreach ($components as $component => $value) {
         $this->$component = $value;
       }
